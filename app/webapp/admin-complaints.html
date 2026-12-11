@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <title>Complaint Management | CampusCare</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                CC
+            </div>
+
+            <div>
+                <h2>CampusCare</h2>
+
+                <span>
+                    Complaint Management System
+                </span>
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <a href="index.jsp">
+                Home
+            </a>
+
+            <a href="register-complaint.html">
+                Register Complaint
+            </a>
+
+            <a href="my-complaints.html">
+                My Complaints
+            </a>
+
+            <a href="track-complaint.html">
+                Track Complaint
+            </a>
+
+            <a href="admin-complaints.html" class="active">
+                Admin
+            </a>
+
+        </nav>
+
+
+        <a href="login.html"
+           class="login-btn">
+            Student Login
+        </a>
+
+    </header>
+
+
+    <!-- Main Content -->
+    <main>
+
+        <section class="track-page">
+
+            <!-- Heading -->
+            <div class="page-heading">
+
+                <span>
+                    ADMINISTRATION
+                </span>
+
+                <h1>
+                    Complaint Management
+                </h1>
+
+                <p>
+                    View registered complaints and update
+                    their current status.
+                </p>
+
+            </div>
+
+
+            <!-- Complaint Search -->
+            <div class="track-search-card">
+
+                <div class="search-content">
+
+                    <span class="small-label">
+                        COMPLAINT MANAGEMENT
+                    </span>
+
+                    <h2>
+                        Update Complaint Status
+                    </h2>
+
+                    <p>
+                        Enter the complaint ID to manage
+                        the complaint.
+                    </p>
+
+                </div>
+
+
+                <form id="adminComplaintForm"
+                      class="track-form">
+
+                    <div class="track-input">
+
+                        <label for="adminComplaintId">
+                            Complaint ID
+                        </label>
+
+                        <input
+                            type="number"
+                            id="adminComplaintId"
+                            placeholder="Example: 101"
+                            required
+                        >
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="submit-btn">
+
+                        Find Complaint →
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- Complaint Management Result -->
+            <div
+                class="track-result"
+                id="adminResult"
+                style="display: none;"
+            >
+
+                <div class="result-header">
+
+                    <div>
+
+                        <span class="small-label">
+                            COMPLAINT DETAILS
+                        </span>
+
+                        <h2>
+                            Complaint #
+                            <span id="adminResultId">
+                                101
+                            </span>
+                        </h2>
+
+                    </div>
+
+
+                    <span
+                        class="result-status"
+                        id="adminResultStatus"
+                    >
+                        Pending
+                    </span>
+
+                </div>
+
+
+                <div class="result-grid">
+
+                    <div class="result-item">
+
+                        <span>
+                            Student ID
+                        </span>
+
+                        <strong id="adminStudentId">
+                        </strong>
+
+                    </div>
+
+
+                    <div class="result-item">
+
+                        <span>
+                            Student Name
+                        </span>
+
+                        <strong id="adminStudentName">
+                        </strong>
+
+                    </div>
+
+
+                    <div class="result-item">
+
+                        <span>
+                            Category
+                        </span>
+
+                        <strong id="adminCategory">
+                        </strong>
+
+                    </div>
+
+
+                    <div class="result-item">
+
+                        <span>
+                            Location
+                        </span>
+
+                        <strong id="adminLocation">
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Description -->
+                <div class="result-description">
+
+                    <span>
+                        Complaint Description
+                    </span>
+
+                    <p id="adminDescription">
+                    </p>
+
+                </div>
+
+
+                <!-- Status Update -->
+                <div class="status-timeline">
+
+                    <div class="timeline-heading">
+
+                        <span>
+                            UPDATE STATUS
+                        </span>
+
+                        <strong>
+                            Change complaint progress
+                        </strong>
+
+                    </div>
+
+
+                    <div
+                        style="
+                        display:flex;
+                        align-items:center;
+                        gap:15px;
+                        margin-top:20px;
+                        flex-wrap:wrap;
+                        "
+                    >
+
+                        <select
+                            id="newStatus"
+                            style="
+                            height:48px;
+                            padding:0 15px;
+                            border:1px solid #cbd5e1;
+                            border-radius:8px;
+                            background:#f5f8fb;
+                            color:#102a43;
+                            font-size:15px;
+                            min-width:220px;
+                            "
+                        >
+
+                            <option value="Pending">
+                                Pending
+                            </option>
+
+                            <option value="In Progress">
+                                In Progress
+                            </option>
+
+                            <option value="Resolved">
+                                Resolved
+                            </option>
+
+                        </select>
+
+
+                        <button
+                            type="button"
+                            id="updateStatusBtn"
+                            class="submit-btn"
+                        >
+                            Update Status
+                        </button>
+
+                    </div>
+
+
+                    <p id="statusMessage"
+                       style="margin-top:15px; font-weight:600;">
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Help -->
+            <div class="track-help">
+
+                <div class="help-icon">
+                    ?
+                </div>
+
+                <div>
+
+                    <strong>
+                        Complaint Management
+                    </strong>
+
+                    <span>
+                        Select a complaint and update its
+                        current status.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <div>
+
+            <strong>
+                CampusCare
+            </strong>
+
+            <span>
+                Making campus communication simpler.
+            </span>
+
+        </div>
+
+        <p>
+            © 2026 Campus Complaint Management System
+        </p>
+
+    </footer>
+
+
+    <script src="js/script.js?v=20261102_autoid"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <title>Track Complaint | CampusCare</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <div class="brand">
+            <div class="brand-icon">CC</div>
+
+            <div>
+                <h2>CampusCare</h2>
+                <span>Complaint Management System</span>
+            </div>
+        </div>
+
+        <nav>
+            <a href="index.jsp">Home</a>
+            <a href="register-complaint.html">Register Complaint</a>
+            <a href="my-complaints.html">My Complaints</a>
+            <a href="track-complaint.html" class="active">Track Complaint</a>
+            <a href="admin-complaints.html">Admin</a>
+        </nav>
+
+        <a href="login.html" class="login-btn">Student Login</a>
+
+    </header>
+
+
+    <!-- Main Content -->
+    <main>
+
+        <section class="track-page">
+
+            <!-- Page Heading -->
+            <div class="page-heading">
+
+                <span>COMPLAINT STATUS PORTAL</span>
+
+                <h1>Track your Complaint</h1>
+
+                <p>
+                    Enter your complaint ID to view the current
+                    status and details of your submitted complaint.
+                </p>
+
+            </div>
+
+
+            <!-- Logged-in Student Complaints Section -->
+            <div class="track-search-card" id="studentComplaintsSection" style="margin-bottom: 24px; display: block;">
+
+                <div class="search-content" style="max-width: 100%;">
+
+                    <span class="small-label">
+                        MY SUBMITTED COMPLAINTS
+                    </span>
+
+                    <h2>
+                        Your Registered Complaints
+                    </h2>
+
+                    <p id="studentSessionNotice">
+                        Complaints submitted under your student account. Click any complaint to view its full details and live status progress.
+                    </p>
+
+                </div>
+
+                <div id="studentComplaintsList" style="margin-top: 20px; width: 100%;">
+                    <div style="padding: 24px; text-align: center; color: #64748b; font-size: 13px;">
+                        Loading your complaints...
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Search Card -->
+            <div class="track-search-card">
+
+                <div class="search-content">
+
+                    <span class="small-label">
+                        QUICK LOOKUP
+                    </span>
+
+                    <h2>
+                        Search by Complaint ID
+                    </h2>
+
+                    <p>
+                        Alternatively, look up a specific complaint directly using its generated ID.
+                    </p>
+
+                </div>
+
+
+                <form id="trackForm" class="track-form">
+
+                    <div class="track-input">
+
+                        <label for="trackComplaintId">
+                            Complaint ID
+                        </label>
+
+                        <input
+                            type="number"
+                            id="trackComplaintId"
+                            placeholder="Example: 105"
+                            required
+                        >
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="submit-btn"
+                    >
+                        Track Complaint →
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- Complaint Result -->
+            <div
+                class="track-result"
+                id="trackResult"
+                style="display: none;"
+            >
+
+                <div class="result-header">
+
+                    <div>
+
+                        <span class="small-label">
+                            COMPLAINT DETAILS
+                        </span>
+
+                        <h2>
+                            Complaint #<span id="resultId">101</span>
+                        </h2>
+
+                    </div>
+
+                    <span
+                        class="result-status"
+                        id="resultStatus"
+                    >
+                        Pending
+                    </span>
+
+                </div>
+
+
+                <div class="result-grid">
+
+                    <div class="result-item">
+
+                        <span>Student ID</span>
+
+                        <strong id="resultStudentId">
+                            26MCAB59
+                        </strong>
+
+                    </div>
+
+
+                    <div class="result-item">
+
+                        <span>Student Name</span>
+
+                        <strong id="resultStudentName">
+                            Midhun K
+                        </strong>
+
+                    </div>
+
+
+                    <div class="result-item">
+
+                        <span>Category</span>
+
+                        <strong id="resultCategory">
+                            Computer Lab
+                        </strong>
+
+                    </div>
+
+
+                    <div class="result-item">
+
+                        <span>Location</span>
+
+                        <strong id="resultLocation">
+                            I MCA B
+                        </strong>
+
+                    </div>
+
+
+                    <div class="result-item">
+
+                        <span>Submitted On</span>
+
+                        <strong id="resultDate">
+                            --
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="result-description">
+
+                    <span>Complaint Description</span>
+
+                    <p id="resultDescription">
+                        Class screen is not working.
+                    </p>
+
+                </div>
+
+
+                <!-- Status Timeline -->
+                <div class="status-timeline">
+
+                    <div class="timeline-heading">
+
+                        <span>
+                            STATUS TIMELINE
+                        </span>
+
+                        <strong>
+                            Current progress
+                        </strong>
+
+                    </div>
+
+
+                    <div class="timeline">
+
+                        <div class="timeline-step" id="stepSubmitted">
+
+                            <div class="timeline-circle">
+                                01
+                            </div>
+
+                            <div>
+                                <strong>
+                                    Submitted
+                                </strong>
+
+                                <span>
+                                    Complaint received
+                                </span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="timeline-line" id="line1"></div>
+
+
+                        <div class="timeline-step" id="stepInProgress">
+
+                            <div class="timeline-circle">
+                                02
+                            </div>
+
+                            <div>
+                                <strong>
+                                    In Progress
+                                </strong>
+
+                                <span>
+                                    Being reviewed
+                                </span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="timeline-line" id="line2"></div>
+
+
+                        <div class="timeline-step" id="stepResolved">
+
+                            <div class="timeline-circle">
+                                03
+                            </div>
+
+                            <div>
+                                <strong>
+                                    Resolved
+                                </strong>
+
+                                <span>
+                                    Issue completed
+                                </span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Help Section -->
+            <div class="track-help">
+
+                <div class="help-icon">
+                    ?
+                </div>
+
+                <div>
+
+                    <strong>
+                        Can't find your complaint?
+                    </strong>
+
+                    <span>
+                        Make sure you entered the correct
+                        complaint ID provided during submission.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <div>
+            <strong>CampusCare</strong>
+
+            <span>
+                Making campus communication simpler.
+            </span>
+        </div>
+
+        <p>
+            © 2026 Campus Complaint Management System
+        </p>
+
+    </footer>
+
+
+    <script src="js/script.js?v=20261102_autoid"></script>
+
+</body>
+
+</html>

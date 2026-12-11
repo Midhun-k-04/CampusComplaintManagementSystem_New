@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <title>My Complaints | CampusCare</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .my-complaints-page {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px 60px 20px;
+        }
+
+        .summary-ribbon {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .summary-tile {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        .summary-tile span {
+            font-size: 12px;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .summary-tile strong {
+            font-size: 24px;
+            font-weight: 800;
+            color: #102a43;
+        }
+
+        .filter-toolbar {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            padding: 7px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+        .filter-btn.active {
+            background: #0284c7;
+            color: #ffffff;
+            border-color: #0284c7;
+        }
+
+        .action-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .refresh-btn {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #0284c7;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .refresh-btn:hover {
+            background: #f0f9ff;
+            border-color: #0284c7;
+        }
+
+        .new-btn {
+            background: #0284c7;
+            color: #ffffff;
+            padding: 7px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s ease;
+        }
+
+        .new-btn:hover {
+            background: #0369a1;
+        }
+
+        .complaint-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 22px 24px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .complaint-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .complaint-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .id-badge {
+            background: #e0f2fe;
+            color: #0284c7;
+            font-weight: 800;
+            font-size: 14px;
+            padding: 4px 12px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .category-pill {
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+
+        .status-pill {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-progress {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status-resolved {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .complaint-desc {
+            font-size: 15px;
+            color: #1e293b;
+            line-height: 1.6;
+            margin: 0 0 16px 0;
+            font-weight: 500;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            background: #f8fafc;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #475569;
+            margin-bottom: 16px;
+        }
+
+        .meta-grid div strong {
+            color: #0f172a;
+            display: block;
+            margin-bottom: 2px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .live-timeline-mini {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            padding: 10px 10px 0 10px;
+            margin-top: 10px;
+        }
+
+        .live-timeline-mini::before {
+            content: "";
+            position: absolute;
+            top: 22px;
+            left: 30px;
+            right: 30px;
+            height: 3px;
+            background: #e2e8f0;
+            z-index: 1;
+        }
+
+        .step-node {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .step-circle {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 3px solid #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: bold;
+            color: #64748b;
+        }
+
+        .step-node.active .step-circle {
+            border-color: #0284c7;
+            background: #0284c7;
+            color: #ffffff;
+        }
+
+        .step-node.completed .step-circle {
+            border-color: #16a34a;
+            background: #16a34a;
+            color: #ffffff;
+        }
+
+        .step-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .step-node.active .step-label {
+            color: #0284c7;
+            font-weight: 700;
+        }
+
+        .step-node.completed .step-label {
+            color: #166534;
+            font-weight: 700;
+        }
+
+        .empty-card {
+            background: #ffffff;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 50px 20px;
+            text-align: center;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="brand">
+            <div class="brand-icon">CC</div>
+            <div>
+                <h2>CampusCare</h2>
+                <span>Complaint Management System</span>
+            </div>
+        </div>
+
+        <nav>
+            <a href="index.jsp">Home</a>
+            <a href="register-complaint.html">Register Complaint</a>
+            <a href="my-complaints.html" class="active">My Complaints</a>
+            <a href="track-complaint.html">Track Complaint</a>
+            <a href="admin-complaints.html">Admin</a>
+        </nav>
+
+        <div id="authNavContainer">
+            <a href="login.html" class="login-btn" id="loginNavBtn">Student Login</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <section class="my-complaints-page">
+
+            <!-- Page Heading -->
+            <div class="page-heading" style="text-align: left; margin-bottom: 25px;">
+                <span>STUDENT COMPLAINT PORTAL</span>
+                <h1 style="margin: 6px 0 10px 0; color: #102a43;">My Submitted Complaints</h1>
+                <p id="studentWelcomeText" style="color: #64748b; font-size: 15px; margin: 0;">
+                    Monitor live resolution progress and status updates for complaints submitted under your student account.
+                </p>
+            </div>
+
+            <!-- Summary Ribbon -->
+            <div class="summary-ribbon">
+                <div class="summary-tile">
+                    <div>
+                        <span>Total Submitted</span>
+                        <strong id="countTotal">0</strong>
+                    </div>
+                    <div style="font-size: 28px;">📋</div>
+                </div>
+                <div class="summary-tile">
+                    <div>
+                        <span>Pending</span>
+                        <strong id="countPending" style="color: #b45309;">0</strong>
+                    </div>
+                    <div style="font-size: 28px;">⏳</div>
+                </div>
+                <div class="summary-tile">
+                    <div>
+                        <span>In Progress</span>
+                        <strong id="countProgress" style="color: #1d4ed8;">0</strong>
+                    </div>
+                    <div style="font-size: 28px;">⚙️</div>
+                </div>
+                <div class="summary-tile">
+                    <div>
+                        <span>Resolved</span>
+                        <strong id="countResolved" style="color: #15803d;">0</strong>
+                    </div>
+                    <div style="font-size: 28px;">✅</div>
+                </div>
+            </div>
+
+            <!-- Toolbar & Filter Tabs -->
+            <div class="filter-toolbar">
+                <div class="filter-tabs">
+                    <button class="filter-btn active" data-filter="all">All Complaints (<span id="tabCountAll">0</span>)</button>
+                    <button class="filter-btn" data-filter="Pending">Pending (<span id="tabCountPending">0</span>)</button>
+                    <button class="filter-btn" data-filter="In Progress">In Progress (<span id="tabCountProgress">0</span>)</button>
+                    <button class="filter-btn" data-filter="Resolved">Resolved (<span id="tabCountResolved">0</span>)</button>
+                </div>
+
+                <div class="action-controls">
+                    <button class="refresh-btn" id="refreshBtn">
+                        <span id="refreshIcon">🔄</span> Refresh Status
+                    </button>
+                    <a href="register-complaint.html" class="new-btn">+ Submit New Complaint</a>
+                </div>
+            </div>
+
+            <!-- Complaints List Container -->
+            <div id="complaintsListContainer">
+                <div style="padding: 40px; text-align: center; color: #64748b;">
+                    Loading your complaints...
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div>
+            <strong>CampusCare</strong>
+            <span>Making campus communication simpler.</span>
+        </div>
+        <p>© 2026 Campus Complaint Management System</p>
+    </footer>
+
+    <script src="js/script.js?v=20261102_autoid"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const studentId = sessionStorage.getItem("studentId");
+            const studentName = sessionStorage.getItem("studentName");
+            const authContainer = document.getElementById("authNavContainer");
+            const welcomeText = document.getElementById("studentWelcomeText");
+            let allStudentComplaints = [];
+            let activeFilter = "all";
+
+            // Update Auth button in top navbar
+            if (studentId && authContainer) {
+                authContainer.innerHTML = '<div style="display:flex;align-items:center;gap:12px;">'
+                    + '<span style="color:#ffffff;font-size:13px;font-weight:600;">👤 ' + (studentName || studentId) + '</span>'
+                    + '<a href="logout" class="login-btn" style="background:#dc2626;border-color:#dc2626;padding:6px 14px;font-size:12px;">Logout</a>'
+                    + '</div>';
+            }
+
+            if (studentId && welcomeText) {
+                welcomeText.innerHTML = 'Showing complaints submitted by <strong>' + (studentName || studentId) + '</strong> (' + studentId + '). Statuses update in real time.';
+            }
+
+            // Function to load complaints from backend
+            function fetchStudentComplaints() {
+                const refreshIcon = document.getElementById("refreshIcon");
+                if (refreshIcon) refreshIcon.style.animation = "spin 0.6s linear infinite";
+
+                let url = "complaints?action=myComplaints";
+                if (studentId) {
+                    url += "&studentId=" + encodeURIComponent(studentId);
+                }
+
+                fetch(url, { headers: { "Accept": "application/json" } })
+                    .then(function (res) {
+                        if (res.status === 401) {
+                            renderAuthRequired();
+                            return null;
+                        }
+                        return res.json();
+                    })
+                    .then(function (complaints) {
+                        if (refreshIcon) refreshIcon.style.animation = "none";
+                        if (!complaints) return;
+                        if (!Array.isArray(complaints)) {
+                            renderError("Unable to retrieve complaints data.");
+                            return;
+                        }
+
+                        allStudentComplaints = complaints;
+                        updateCounts(complaints);
+                        renderComplaintsList(filterComplaints(complaints, activeFilter));
+                    })
+                    .catch(function (err) {
+                        if (refreshIcon) refreshIcon.style.animation = "none";
+                        console.error("Fetch error:", err);
+                        renderError("Network error while connecting to server. Please try again.");
+                    });
+            }
+
+            function updateCounts(complaints) {
+                const total = complaints.length;
+                let pending = 0;
+                let progress = 0;
+                let resolved = 0;
+
+                complaints.forEach(function (c) {
+                    const st = (c.status || "Pending").toLowerCase();
+                    if (st === "pending") pending++;
+                    else if (st === "in progress") progress++;
+                    else if (st === "resolved") resolved++;
+                });
+
+                document.getElementById("countTotal").textContent = total;
+                document.getElementById("countPending").textContent = pending;
+                document.getElementById("countProgress").textContent = progress;
+                document.getElementById("countResolved").textContent = resolved;
+
+                document.getElementById("tabCountAll").textContent = total;
+                document.getElementById("tabCountPending").textContent = pending;
+                document.getElementById("tabCountProgress").textContent = progress;
+                document.getElementById("tabCountResolved").textContent = resolved;
+            }
+
+            function filterComplaints(list, filter) {
+                if (filter === "all") return list;
+                return list.filter(function (c) {
+                    return (c.status || "Pending").toLowerCase() === filter.toLowerCase();
+                });
+            }
+
+            function renderComplaintsList(list) {
+                const container = document.getElementById("complaintsListContainer");
+                if (!container) return;
+
+                if (!list || list.length === 0) {
+                    container.innerHTML = '<div class="empty-card">'
+                        + '<div style="font-size: 40px; margin-bottom: 12px;">📭</div>'
+                        + '<h3 style="color: #334155; margin: 0 0 8px 0; font-size: 18px;">No Complaints Found</h3>'
+                        + '<p style="margin: 0 0 20px 0; font-size: 14px;">There are currently no complaints in this category.</p>'
+                        + '<a href="register-complaint.html" class="new-btn" style="padding: 9px 20px; font-size: 14px;">+ Submit a Complaint</a>'
+                        + '</div>';
+                    return;
+                }
+
+                let html = "";
+                list.forEach(function (c) {
+                    const status = c.status || "Pending";
+                    let statusClass = "status-pending";
+                    let s1 = "completed", s2 = "", s3 = "";
+
+                    if (status.toLowerCase() === "in progress") {
+                        statusClass = "status-progress";
+                        s1 = "completed";
+                        s2 = "active";
+                    } else if (status.toLowerCase() === "resolved") {
+                        statusClass = "status-resolved";
+                        s1 = "completed";
+                        s2 = "completed";
+                        s3 = "completed";
+                    }
+
+                    html += '<div class="complaint-card">'
+                        + '<div class="complaint-card-header">'
+                        + '<div style="display:flex;align-items:center;gap:10px;">'
+                        + '<span class="id-badge">#' + c.complaintId + '</span>'
+                        + '<span class="category-pill">' + escapeHtml(c.category || "General") + '</span>'
+                        + '</div>'
+                        + '<span class="status-pill ' + statusClass + '">' + escapeHtml(status) + '</span>'
+                        + '</div>'
+
+                        + '<p class="complaint-desc">' + escapeHtml(c.description || "No description provided.") + '</p>'
+
+                        + '<div class="meta-grid">'
+                        + '<div><strong>Location</strong>📍 ' + escapeHtml(c.location || "Campus") + '</div>'
+                        + '<div><strong>Submitted Date</strong>🕒 ' + (c.createdAt || "Recently") + '</div>'
+                        + '<div><strong>Last Status Update</strong>🔄 ' + (c.updatedAt || c.createdAt || "Pending Action") + '</div>'
+                        + '</div>'
+
+                        + '<div class="live-timeline-mini">'
+                        + '<div class="step-node ' + s1 + '"><div class="step-circle">1</div><span class="step-label">Submitted</span></div>'
+                        + '<div class="step-node ' + s2 + '"><div class="step-circle">2</div><span class="step-label">In Progress</span></div>'
+                        + '<div class="step-node ' + s3 + '"><div class="step-circle">3</div><span class="step-label">Resolved</span></div>'
+                        + '</div>'
+                        + '</div>';
+                });
+
+                container.innerHTML = html;
+            }
+
+            function renderAuthRequired() {
+                const container = document.getElementById("complaintsListContainer");
+                if (container) {
+                    container.innerHTML = '<div class="empty-card" style="border-style: solid; border-color: #cbd5e1; background: #f8fafc;">'
+                        + '<div style="font-size: 40px; margin-bottom: 12px;">🔒</div>'
+                        + '<h3 style="color: #1e293b; margin: 0 0 8px 0;">Student Authentication Required</h3>'
+                        + '<p style="margin: 0 0 20px 0; font-size: 14px; max-width: 450px; margin-left: auto; margin-right: auto;">'
+                        + 'Please log in with your student credentials to view and manage your submitted complaints.'
+                        + '</p>'
+                        + '<a href="login.html" class="new-btn" style="padding: 10px 24px; font-size: 14px;">Go to Student Login &rarr;</a>'
+                        + '</div>';
+                }
+            }
+
+            function renderError(msg) {
+                const container = document.getElementById("complaintsListContainer");
+                if (container) {
+                    container.innerHTML = '<div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 20px; color: #991b1b; text-align: center;">'
+                        + msg + '</div>';
+                }
+            }
+
+            function escapeHtml(str) {
+                if (!str) return "";
+                return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            }
+
+            // Tab filtering click handlers
+            const tabButtons = document.querySelectorAll(".filter-btn");
+            tabButtons.forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    tabButtons.forEach(function (b) { b.classList.remove("active"); });
+                    btn.classList.add("active");
+                    activeFilter = btn.dataset.filter;
+                    renderComplaintsList(filterComplaints(allStudentComplaints, activeFilter));
+                });
+            });
+
+            // Refresh button
+            const refreshBtn = document.getElementById("refreshBtn");
+            if (refreshBtn) {
+                refreshBtn.addEventListener("click", function () {
+                    fetchStudentComplaints();
+                });
+            }
+
+            // Initial load
+            fetchStudentComplaints();
+        });
+    </script>
+</body>
+
+</html>
+

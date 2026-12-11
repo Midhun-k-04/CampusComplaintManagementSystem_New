@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <title>Student Login | Campus Complaint Management System</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .alert-box {
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            display: none;
+            line-height: 1.5;
+            text-align: left;
+        }
+        .alert-error {
+            background-color: #fee2e2;
+            border: 1px solid #f87171;
+            color: #991b1b;
+        }
+        .alert-success {
+            background-color: #dcfce7;
+            border: 1px solid #4ade80;
+            color: #166534;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-page">
+
+        <div class="login-card">
+
+            <div class="login-logo">
+                CC
+            </div>
+
+            <h1>Student Login</h1>
+
+            <p class="login-subtitle">
+                Campus Complaint Management System
+            </p>
+
+            <!-- Message Alert Banner -->
+            <div id="alertBox" class="alert-box"></div>
+
+            <!-- Login Form submitting to LoginServlet -->
+            <form id="loginForm" action="login" method="post">
+
+                <div class="form-group">
+
+                    <label for="studentId">
+                        Student ID
+                    </label>
+
+                    <input
+                        type="text"
+                        id="studentId"
+                        name="studentId"
+                        placeholder="Enter your Student ID (e.g. 26MCAB59)"
+                        required
+                        autocomplete="username"
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                        autocomplete="current-password"
+                    >
+
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Login
+                </button>
+
+            </form>
+
+            <div class="login-links">
+
+                <p>
+                    Don't have an account?
+                    <a href="student-register.html">Register</a>
+                </p>
+
+                <a href="index.jsp">
+                    ← Back to Home
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        // Check for URL parameters ?error=... or ?success=...
+        document.addEventListener("DOMContentLoaded", function () {
+            const params = new URLSearchParams(window.location.search);
+            const alertBox = document.getElementById("alertBox");
+
+            if (params.has("error")) {
+                alertBox.className = "alert-box alert-error";
+                alertBox.textContent = params.get("error");
+                alertBox.style.display = "block";
+            } else if (params.has("success")) {
+                sessionStorage.clear();
+                alertBox.className = "alert-box alert-success";
+                alertBox.textContent = params.get("success");
+                alertBox.style.display = "block";
+            }
+        });
+    </script>
+
+</body>
+
+</html>

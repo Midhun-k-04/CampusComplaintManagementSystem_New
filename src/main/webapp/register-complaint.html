@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <title>Register Complaint | Campus Complaint Management System</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="login-page">
+
+        <div class="login-card">
+
+            <div class="login-header">
+
+                <div class="login-logo">
+                    CC
+                </div>
+
+                <h1>Register Complaint</h1>
+
+                <p>
+                    Campus Complaint Management System
+                </p>
+
+            </div>
+
+            <form id="complaintForm">
+
+                <script>
+                    (function() {
+                        var el = document.getElementById("complaintId");
+                        if (el) {
+                            var g = el.closest ? el.closest(".form-group") : el.parentElement;
+                            if (g) g.remove();
+                        }
+                    })();
+                </script>
+
+                <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 12px 14px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                    <div style="background: #16a34a; color: #ffffff; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: bold; flex-shrink: 0;">✓</div>
+                    <div style="font-size: 13px; color: #166534; line-height: 1.4;">
+                        <strong>Automatic Complaint ID:</strong> A unique ID is generated automatically upon submission. No manual ID entry needed.
+                    </div>
+                </div>
+
+                <div class="form-group">
+
+                    <label for="complaintStudentId">
+                        Student ID
+                    </label>
+
+                    <input
+                        type="text"
+                        id="complaintStudentId"
+                        placeholder="Enter your Student ID"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="complaintStudentName">
+                        Student Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="complaintStudentName"
+                        placeholder="Enter your name"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="category">
+                        Complaint Category
+                    </label>
+
+                    <select id="category" required>
+
+                        <option value="">
+                            Select Category
+                        </option>
+
+                        <option value="Computer Lab">
+                            Computer Lab
+                        </option>
+
+                        <option value="Classroom">
+                            Classroom
+                        </option>
+
+                        <option value="Library">
+                            Library
+                        </option>
+
+                        <option value="Hostel">
+                            Hostel
+                        </option>
+
+                        <option value="Transport">
+                            Transport
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="location">
+                        Location
+                    </label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        placeholder="Enter complaint location"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="description">
+                        Complaint Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        rows="5"
+                        placeholder="Describe your complaint (minimum 10 characters)"
+                        required
+                    ></textarea>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="login-btn">
+                    Submit Complaint
+                </button>
+
+                <p id="complaintMessage" style="margin-top: 15px; font-weight: 500;"></p>
+
+            </form>
+
+            <div class="login-footer">
+
+                <a href="my-complaints.html" style="color: #0284c7; font-weight: 600;">
+                    📋 View My Complaints
+                </a>
+
+                <br><br>
+
+                <a href="dashboard.jsp">
+                    ← Back to Dashboard
+                </a>
+
+                <br>
+
+                <a href="index.jsp">
+                    ← Back to Home
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="js/script.js?v=20261102_fresh"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,44 @@
+# Maven & Java build outputs
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+hs_err_pid*
+replay_pid*
+
+# VS Code & IDE files
+.vscode/
+.idea/
+*.iml
+
+# Python virtual environments & cache
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables, credentials & local secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+*.pfx
+*credentials*.json
+*secret*
+
+# Temporary, lock, and OS files
+~$*
+~WRL*.tmp
+*.tmp
+*.bak
+*.swp
+*.log
+Thumbs.db
+Desktop.ini
+.DS_Store
